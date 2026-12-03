@@ -1,0 +1,35 @@
+# reference images in data/cad_references NOT to use (file name only), checked 2026-11-28
+# background could not be removed:
+Screenshot 2026-11-27 192742.png
+Screenshot 2026-11-27 192843.png
+Screenshot 2026-11-27 194154.png
+Screenshot 2026-11-27 192434.png
+# cut-out keeps a shadow / background patch:
+Screenshot 2026-11-27 193531.png
+Screenshot 2026-11-27 193637.png
+Screenshot 2026-11-27 192951.png
+Screenshot 2026-11-27 194310.png
+Screenshot 2026-11-27 194607.png
+# underside views that came out broken in the v3 run (2026-11-29):
+Screenshot 2026-11-27 193807.png
+Screenshot 2026-11-27 194028.png
+Screenshot 2026-11-27 193159.png
+# gave a ghost / pin artefact under the part in both v2 test runs (2026-11-29):
+3003_elem_300302.jpg
+3022_elem_302221.jpg
+Screenshot 2026-11-27 193917.png
+# underside with printed text, looked like a label/USB stick (2026-11-30):
+Screenshot 2026-11-27 194004.png
+# 1x1 underside: hollow pink box with a white glow/strip under it, 6 of 6 rejected (2026-12-02):
+Screenshot 2026-11-27 192912.png
+# white strip / base under the part in most uses (2026-12-02 afternoon run):
+Screenshot 2026-11-27 193316.png
+Screenshot 2026-11-27 194250.png
+Screenshot 2026-11-27 194634.png
+Screenshot 2026-11-27 192332.png
+Screenshot 2026-11-27 193947.png
+Screenshot 2026-11-27 193838.png
+Screenshot 2026-11-27 193232.png
+# transparent slope colours: came out as see-through ghosts, 19 of 19 rejected (2026-12-03):
+3039_elem_622743.jpg
+3039_elem_622740.jpg

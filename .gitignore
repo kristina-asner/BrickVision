@@ -1,0 +1,20 @@
+# Python / Jupyter
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# secrets (the Hugging Face key lives in the Modal secret "huggingface", never in the repo)
+.env
+.env.*
+
+# data: only the small inputs go to GitHub, the big datasets are shared separately
+data/*
+!data/cad_references/
+!data/cad_exclude.txt
+!data/masks/
+!data/masks_exclude.txt
+!data/masks_v2/
+!data/real_test/
+# left out: synthetic_dataset/ and synthetic_dataset_v2/ (GBs, see README),
+#           ldraw_download/ (download again from library.ldraw.org),
+#           debug_overlays*/ (made again by the segmentation notebook)

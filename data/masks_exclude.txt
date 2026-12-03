@@ -1,0 +1,17 @@
+# frames to skip in generate_synthetic_lego.py (one name per line, no extension)
+# hand already holds another object:
+00000039
+00000045
+00000166
+00000242
+00002661
+00002693
+00003053
+00003825
+00003855
+00003927
+# bad mask (not between the fingers):
+00003758
+# open hand, nothing grips the part:
+00001836
+00001913

@@ -1,0 +1,53 @@
+# frames in rgb_v2 to skip (name without extension), checked 2026-11-30
+# mask landed on the door lock, not on the object in the hand:
+WhatsApp Image 2026-11-30 at 16.42.14
+# SAM missed part of the held object -> a piece of it stays visible (stage 1 + fix test):
+WhatsApp Image 2026-11-30 at 16.42.00 (1)
+WhatsApp Image 2026-11-30 at 16.42.06 (6)
+WhatsApp Image 2026-11-30 at 16.42.06 (8)
+WhatsApp Image 2026-11-30 at 16.42.12 (1)
+# 2026-12-02 batch: mask on the coat-sleeve button (no hand found to fix it) / on the fingernail:
+WhatsApp Image 2026-12-02 at 10.50.06 (1)
+WhatsApp Image 2026-12-02 at 10.50.08 (3)
+WhatsApp Image 2026-12-02 at 10.50.08 (4)
+WhatsApp Image 2026-12-02 at 10.50.07 (2)
+WhatsApp Image 2026-12-02 at 10.50.08 (1)
+# 2026-12-02 stage 1: ghost / doubled part / tiny part on open palm:
+WhatsApp Image 2026-12-02 at 10.50.07
+WhatsApp Image 2026-12-02 at 10.50.08
+WhatsApp Image 2026-12-02 at 10.50.07 (3)
+# 2026-12-02 stage 2: ghost blob at the thumb / doubled parts in almost every image:
+WhatsApp Image 2026-12-02 at 10.50.07 (1)
+# 2026-12-02 afternoon batch: mask on the fingernail, not on the held object:
+WhatsApp Image 2026-12-02 at 16.00.11
+WhatsApp Image 2026-12-02 at 16.00.12 (1)
+WhatsApp Image 2026-12-02 at 16.00.12 (2)
+WhatsApp Image 2026-12-02 at 16.00.12
+WhatsApp Image 2026-12-02 at 16.00.13 (3)
+WhatsApp Image 2026-12-02 at 16.00.13 (6)
+WhatsApp Image 2026-12-02 at 16.00.13
+WhatsApp Image 2026-12-02 at 16.00.14 (3)
+WhatsApp Image 2026-12-02 at 16.00.15 (1)
+WhatsApp Image 2026-12-02 at 16.00.15 (2)
+WhatsApp Image 2026-12-02 at 16.00.15 (4)
+WhatsApp Image 2026-12-02 at 16.00.16
+WhatsApp Image 2026-12-02 at 16.21.15
+WhatsApp Image 2026-12-02 at 16.21.16 (1)
+WhatsApp Image 2026-12-02 at 16.21.16 (2)
+WhatsApp Image 2026-12-02 at 16.21.16
+# 2026-12-02 afternoon stage 2: ghost blur at the fingertip in almost every image:
+WhatsApp Image 2026-12-02 at 16.00.12 (4)
+WhatsApp Image 2026-12-02 at 16.00.12 (5)
+WhatsApp Image 2026-12-02 at 16.00.14 (1)
+# 2026-12-03 batch: mask on nail/floor/bin, or the pushpin needle stays visible:
+WhatsApp Image 2026-12-03 at 11.09.54 (1)
+WhatsApp Image 2026-12-03 at 11.09.54 (2)
+WhatsApp Image 2026-12-03 at 11.09.54 (3)
+WhatsApp Image 2026-12-03 at 11.09.54 (4)
+WhatsApp Image 2026-12-03 at 11.09.54
+WhatsApp Image 2026-12-03 at 11.09.55 (1)
+WhatsApp Image 2026-12-03 at 11.09.55 (3)
+WhatsApp Image 2026-12-03 at 11.09.55 (4)
+WhatsApp Image 2026-12-03 at 11.09.55
+WhatsApp Image 2026-12-03 at 11.09.56 (2)
+WhatsApp Image 2026-12-03 at 11.09.56
