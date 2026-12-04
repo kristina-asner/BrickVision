@@ -1,0 +1,3 @@
+,Top-1 accuracy,Macro precision,Macro recall,Macro F1,images
+synthetic val (reference),0.813,0.8263,0.8191,0.8129,230
+REAL test (sim-to-real),0.3534,0.3842,0.3821,0.3524,116

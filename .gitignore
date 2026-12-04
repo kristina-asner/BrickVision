@@ -18,3 +18,4 @@ data/*
 # left out: synthetic_dataset/ and synthetic_dataset_v2/ (GBs, see README),
 #           ldraw_download/ (download again from library.ldraw.org),
 #           debug_overlays*/ (made again by the segmentation notebook)
+runs/

@@ -1,0 +1,6 @@
+,synthetic,real_test
+images,1149,116
+median size (W x H),1536 x 2048,858 x 1145
+median aspect W/H,0.75,0.75
+median part area (% of photo),1.07,2.03
+median part long side at 224 px,31.8,41.3
