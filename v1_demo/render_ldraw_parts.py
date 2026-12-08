@@ -8,7 +8,7 @@ at the same scale (PX_PER_LDU), so the generator can size parts physically to th
 
 Output: data/part_renders/<class>/<class>__<colour>__<nn>.png (+ contact_sheet.jpg)
 
-    python notebooks/render_ldraw_parts.py --per-class 12
+    python v1_demo/render_ldraw_parts.py --per-class 12
 
 Needs the LDraw library in data/ldraw_download/ldraw (library.ldraw.org complete.zip).
 Pure numpy z-buffer rasteriser: no OpenGL / Blender needed, runs on CPU.

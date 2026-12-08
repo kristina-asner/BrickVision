@@ -22,12 +22,11 @@ The ids come from the sorted folder names in `data/cad_references/`. The same li
 ## Folder layout
 
 ```
-rgb/                         v1 hand frames (old, 224 px) - demo only
 rgb_v2/                      v2 hand photos: a hand pinching a small object (145 photos)
 notebooks/
   _segmentation.ipynb        reference download + grip / object masks (Grounding DINO + SAM + MediaPipe)
   generate_synthetic_lego.py the generator (Modal + FLUX.1-Fill-dev)
-  render_ldraw_parts.py      3D renders of the parts from LDraw (tried in v1, not used in v2)
+  03_baseline_and_eda.ipynb  EDA + ConvNeXt-Tiny baseline (synthetic train, real test)
   hand_landmarker.task       MediaPipe hand model
 data/
   cad_references/<class>/    part pictures (127): Rebrickable photos + CAD screenshots
@@ -35,11 +34,30 @@ data/
   masks_v2/                  v2 grip masks, objects/ = held-object masks, masks_exclude.txt
   debug_overlays_v2/         check pictures for the v2 masks
   synthetic_dataset_v2/      THE dataset (see below)
-  real_test/<class>/         real photos of the parts, for testing on real images
-  ldraw_download/ldraw/      LDraw parts library (library.ldraw.org complete.zip), only for render_ldraw_parts.py
-  masks/, debug_overlays/, synthetic_dataset/   v1 (demo of the problems, not for training)
-presentations/               project slides
+  real_test/<class>/         real photos of the parts (+ a box .txt per photo), for testing on real images
+reports/real_test_boxes/     check pictures of the real-test boxes
+runs/                        trained model weights (not in git)
+presentations/               project slides; midterm_results/ = figures + tables from the baseline notebook
+v1_demo/                     v1, kept only as a demo of the problems (not for training)
+  rgb/                       old 224 px hand frames
+  masks/                     v1 grip masks + masks_exclude.txt
+  debug_overlays/            check pictures for the v1 masks
+  synthetic_dataset/         the v1 images (2,876)
+  render_ldraw_parts.py      3D renders of the parts from LDraw (tried in v1; needs the LDraw
+                             library from library.ldraw.org in data/ldraw_download/ldraw)
 ```
+
+## Getting the large files
+
+The repo holds the code, the hand photos, the masks, the part pictures and the real test photos. The files that are too big for git are attached as zips to the **[GitHub Release `midterm`](https://github.com/kristina-asner/BrickVision/releases)**. Unzip each one into the project root (the zips already contain their folder paths):
+
+| Zip | Unzips to | What it is |
+|---|---|---|
+| `synthetic_dataset_v2.zip` (1.6 GB) | `data/synthetic_dataset_v2/` | the training dataset: 1,149 images + labels, `classes.txt`, `quality.csv` |
+| `convnext_tiny_baseline.zip` (106 MB) | `runs/convnext_tiny_baseline/` | trained baseline weights (`best.pt`) + `history.csv` |
+| `v1_demo_generated.zip` (232 MB) | `v1_demo/synthetic_dataset/`, `v1_demo/debug_overlays/` | v1 demo images (not used for training) |
+
+The 4,492 images rejected in the hand review (3.1 GB) are not uploaded.
 
 ## Pipeline
 
@@ -58,7 +76,7 @@ presentations/               project slides
 
 ## Dataset: `data/synthetic_dataset_v2/`
 
-The dataset is too big for GitHub (1.6 GB), so it is **not in this repo**. It is on Hugging Face as a private dataset: [kristinasner/brickvision-synthetic-v2](https://huggingface.co/datasets/kristinasner/brickvision-synthetic-v2) (images, labels, classes.txt; the rejected images are not uploaded). To download it into `data/synthetic_dataset_v2/`, log in first with `hf auth login`, then run:
+The dataset is too big for GitHub (1.6 GB), so it is **not in this repo**. Get it from the release (see "Getting the large files" above). It is also on Hugging Face as a private dataset: [kristinasner/brickvision-synthetic-v2](https://huggingface.co/datasets/kristinasner/brickvision-synthetic-v2) (images, labels, classes.txt; the rejected images are not uploaded). To download it into `data/synthetic_dataset_v2/`, log in first with `hf auth login`, then run:
 
 ```bash
 .venv\Scripts\hf.exe download kristinasner/brickvision-synthetic-v2 --repo-type dataset --local-dir data/synthetic_dataset_v2
@@ -110,7 +128,7 @@ Use the project venv (`.venv\Scripts\python.exe`, `.venv\Scripts\modal.exe`). Mo
 - the volume `brickvision-hf-cache`, which holds the weights.
 
 ```bash
-# free local preview of the paste step (no GPU) -> data/debug_overlays/paste_preview/
+# free local preview of the paste step (no GPU) -> data/debug_overlays_v2/paste_preview/
 .venv\Scripts\python.exe notebooks/generate_synthetic_lego.py --preview 6 --rgb-dir rgb_v2 --masks-dir data/masks_v2
 
 # 3 pilot images on Modal

@@ -11,11 +11,16 @@ __pycache__/
 data/*
 !data/cad_references/
 !data/cad_exclude.txt
-!data/masks/
-!data/masks_exclude.txt
 !data/masks_v2/
 !data/real_test/
-# left out: synthetic_dataset/ and synthetic_dataset_v2/ (GBs, see README),
+# left out: synthetic_dataset_v2/ (GBs, see README),
 #           ldraw_download/ (download again from library.ldraw.org),
-#           debug_overlays*/ (made again by the segmentation notebook)
+#           debug_overlays_v2/ (made again by the segmentation notebook)
 runs/
+
+# zips for the GitHub Release (see README "Getting the large files")
+release/
+
+# v1 demo: only the small inputs (rgb/, masks/, render_ldraw_parts.py) go to GitHub
+v1_demo/synthetic_dataset/
+v1_demo/debug_overlays/

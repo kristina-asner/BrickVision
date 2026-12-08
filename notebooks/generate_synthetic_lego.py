@@ -29,11 +29,11 @@ Steps for each (photo, reference picture) pair
             "WhatsApp Image 2026-12-02 at 16.00.11__3005_Brick_1_x_1__shot193232"
 
 Datasets
-  v1  rgb/ + data/masks/       -> data/synthetic_dataset/     old 224 px frames, demo only
-  v2  rgb_v2/ + data/masks_v2/ -> data/synthetic_dataset_v2/  the real dataset (sharp photos)
+  v1  v1_demo/rgb/ + v1_demo/masks/ -> v1_demo/synthetic_dataset/  old 224 px frames, demo only
+  v2  rgb_v2/ + data/masks_v2/      -> data/synthetic_dataset_v2/  the real dataset (sharp photos)
 
 Run (from the project root, with the .venv python / modal)
-  # free local preview of the paste step (no GPU), writes data/debug_overlays/paste_preview/
+  # free local preview of the paste step (no GPU), writes data/debug_overlays_v2/paste_preview/
   python notebooks/generate_synthetic_lego.py --preview 6 --rgb-dir rgb_v2 --masks-dir data/masks_v2
   # 3 pilot images on Modal
   modal run notebooks/generate_synthetic_lego.py --rgb-dir rgb_v2 --masks-dir data/masks_v2 \
@@ -59,6 +59,7 @@ import modal
 # project root (BrickVision/) = the folder above notebooks/
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data"
+V1_DIR = PROJECT_ROOT / "v1_demo"   # old v1 inputs/outputs (224 px frames), the defaults below
 
 # ---- tuning constants (dates = when a value was changed after looking at results) ----
 PROC_SIZE = 768           # min FLUX working resolution (long side); v1 frames (224 px) are upscaled to it
@@ -693,10 +694,9 @@ def build_tasks(pilot_limit: int, per_mask: int, source: str = "cad", target: in
     source        : "cad" (every image in data/cad_references/<class>/) or
                     "renders" (3D LDraw renders in data/part_renders)
     """
-    default_masks = not masks_dir
-    rgb_dir = str(resolve_dir(rgb_dir, PROJECT_ROOT / "rgb"))
-    masks_dir = str(resolve_dir(masks_dir, DATA_DIR / "masks"))
-    dataset_dir = resolve_dir(dataset_dir, DATA_DIR / "synthetic_dataset")
+    rgb_dir = str(resolve_dir(rgb_dir, V1_DIR / "rgb"))
+    masks_dir = str(resolve_dir(masks_dir, V1_DIR / "masks"))
+    dataset_dir = resolve_dir(dataset_dir, V1_DIR / "synthetic_dataset")
     cad_dir = str(DATA_DIR / "cad_references")
     out_images_dir = str(dataset_dir / "images")
     out_labels_dir = str(dataset_dir / "labels")
@@ -756,8 +756,8 @@ def build_tasks(pilot_limit: int, per_mask: int, source: str = "cad", target: in
                          f"Run: python notebooks/render_ldraw_parts.py")
 
     # frames to skip (hand already holds something, bad mask, ...)
-    # default masks: data/masks_exclude.txt; another masks folder: <masks folder>/masks_exclude.txt
-    exclude_file = (DATA_DIR if default_masks else Path(masks_dir)) / "masks_exclude.txt"
+    # <masks folder>/masks_exclude.txt
+    exclude_file = Path(masks_dir) / "masks_exclude.txt"
     excluded = set()
     if exclude_file.exists():
         excluded = {ln.strip() for ln in exclude_file.read_text().splitlines()
@@ -938,7 +938,7 @@ def select_tasks(pilot_limit, per_mask, source, target, only="", out_dir="",
     else:
         tasks = build_tasks(pilot_limit, per_mask, source, target if pilot_limit == 0 else 0, **dirs)
     if out_dir:
-        base = resolve_dir(dataset_dir, DATA_DIR / "synthetic_dataset") / out_dir
+        base = resolve_dir(dataset_dir, V1_DIR / "synthetic_dataset") / out_dir
         os.makedirs(base / "images", exist_ok=True)
         os.makedirs(base / "labels", exist_ok=True)
         for t in tasks:
@@ -960,18 +960,18 @@ def main(pilot_limit: int = 3, per_mask: int = 1, overwrite: bool = False, sourc
                         (0 = every combination)
       only            : regenerate just these images of the --target 3000 plan: a folder (its
                         image names are used) or comma-separated stems, e.g.
-                        --only data/synthetic_dataset/rejected/images --out-dir zoom_test
+                        --only v1_demo/synthetic_dataset/rejected/images --out-dir zoom_test
       out_dir         : write into <dataset>/<out_dir>/ instead of the dataset itself
-      rgb_dir         : hand photos folder   (default rgb/)
-      masks_dir       : grip masks folder    (default data/masks/), same file names as the photos
-      dataset_dir     : output dataset folder (default data/synthetic_dataset/)
+      rgb_dir         : hand photos folder   (default v1_demo/rgb/)
+      masks_dir       : grip masks folder    (default v1_demo/masks/), same file names as the photos
+      dataset_dir     : output dataset folder (default v1_demo/synthetic_dataset/)
       classes         : only these classes, e.g. --classes 3039,3005 (top up weak classes)
       frames          : only photos whose name starts with these prefixes (a new batch), e.g.
                         --frames "WhatsApp Image 2026-12-02"
     """
     tasks = select_tasks(pilot_limit, per_mask, source, target, only, out_dir,
                          rgb_dir, masks_dir, dataset_dir, classes, frames)
-    out_root = resolve_dir(dataset_dir, DATA_DIR / "synthetic_dataset")
+    out_root = resolve_dir(dataset_dir, V1_DIR / "synthetic_dataset")
     if not overwrite:
         tasks = [t for t in tasks if not (os.path.exists(t["out_img_path"]) and os.path.exists(t["out_lbl_path"]))]
         # images already judged bad (moved to <dataset>/rejected/images) are not made again
@@ -1024,9 +1024,9 @@ if __name__ == "__main__":
     ap.add_argument("--preview", type=int, default=3)
     ap.add_argument("--source", default="cad", choices=["cad", "renders"])
     ap.add_argument("--only", default="", help="folder or comma-separated stems (see main)")
-    ap.add_argument("--rgb-dir", default="", help="hand photos folder (default rgb/)")
-    ap.add_argument("--masks-dir", default="", help="masks folder (default data/masks/)")
-    ap.add_argument("--out", default=str(DATA_DIR / "debug_overlays" / "paste_preview"))
+    ap.add_argument("--rgb-dir", default="", help="hand photos folder (default v1_demo/rgb/)")
+    ap.add_argument("--masks-dir", default="", help="masks folder (default v1_demo/masks/)")
+    ap.add_argument("--out", default=str(DATA_DIR / "debug_overlays_v2" / "paste_preview"))
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     # preview never writes into a dataset: point build_tasks' output folders at the preview dir
